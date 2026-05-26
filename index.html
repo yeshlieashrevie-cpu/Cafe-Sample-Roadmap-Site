@@ -2,40 +2,83 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>30-Day Social Media Roadmap — Aero & Bean</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<!-- ─── CURSOR FOLLOWER ─── -->
+<div class="cursor-dot"   id="cursor-dot"></div>
+<div class="cursor-ring"  id="cursor-ring"></div>
 
 <!-- ─── AMBIENT GLOWS ─── -->
 <div class="ambient ambient-1"></div>
 <div class="ambient ambient-2"></div>
 <div class="ambient ambient-3"></div>
+<div class="ambient ambient-4"></div>
+
+<!-- ─── TOAST ─── -->
+<div class="toast" id="toast"></div>
 
 <!-- ─── NAVIGATION ─── -->
-<nav>
-  <div class="nav-logo" onclick="showPage('hero')">cafe<span>orbit roadmap</span></div>
-  <ul class="nav-links">
-    <li><a href="#" data-page="dashboard"       onclick="showPage('dashboard');       return false;">Dashboard</a></li>
-    <li><a href="#" data-page="calendar"        onclick="showPage('calendar');        return false;">Calendar</a></li>
-    <li><a href="#" data-page="vault"           onclick="showPage('vault');           return false;">Vault</a></li>
-    <li><a href="#" data-page="captions"        onclick="showPage('captions');        return false;">Captions</a></li>
-    <li><a href="#" data-page="platform"        onclick="showPage('platform');        return false;">Platforms</a></li>
+<nav id="main-nav">
+  <div class="nav-logo" onclick="showPage('hero')">
+    cafe<span>orbit</span>
+  </div>
+
+  <!-- Desktop Links -->
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#" data-page="dashboard"        onclick="showPage('dashboard');       return false;">Dashboard</a></li>
+    <li><a href="#" data-page="calendar"         onclick="showPage('calendar');        return false;">Calendar</a></li>
+    <li><a href="#" data-page="vault"            onclick="showPage('vault');           return false;">Vault</a></li>
+    <li><a href="#" data-page="captions"         onclick="showPage('captions');        return false;">Captions</a></li>
+    <li><a href="#" data-page="platform"         onclick="showPage('platform');        return false;">Platforms</a></li>
     <li><a href="#" data-page="progress-tracker" onclick="showPage('progress-tracker'); return false;">Progress</a></li>
   </ul>
-  <div class="nav-badge">Day <span id="nav-day">—</span> of 30</div>
+
+  <div class="nav-right">
+    <div class="nav-badge">Day <span id="nav-day">—</span> <span class="badge-sub">of 30</span></div>
+    <!-- Hamburger -->
+    <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
+<!-- Mobile Menu Drawer -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-inner">
+    <ul>
+      <li><a href="#" onclick="showPage('hero');        closeMobileMenu(); return false;">Home</a></li>
+      <li><a href="#" onclick="showPage('dashboard');   closeMobileMenu(); return false;">Dashboard</a></li>
+      <li><a href="#" onclick="showPage('calendar');    closeMobileMenu(); return false;">Calendar</a></li>
+      <li><a href="#" onclick="showPage('vault');       closeMobileMenu(); return false;">Vault</a></li>
+      <li><a href="#" onclick="showPage('captions');    closeMobileMenu(); return false;">Captions</a></li>
+      <li><a href="#" onclick="showPage('platform');    closeMobileMenu(); return false;">Platforms</a></li>
+      <li><a href="#" onclick="showPage('progress-tracker'); closeMobileMenu(); return false;">Progress</a></li>
+    </ul>
+    <div class="mobile-menu-stat">
+      <span>Day <strong id="mob-nav-day">—</strong> of 30</span>
+    </div>
+  </div>
+</div>
+<div class="mobile-menu-backdrop" id="mob-backdrop" onclick="closeMobileMenu()"></div>
+
 <!-- ═══════════════════════════════════════════
-     PAGE 0 — HERO / LANDING
+     PAGE 0 — HERO
      ═══════════════════════════════════════════ -->
 <section id="hero" class="page active">
   <div class="container">
     <div class="hero-inner">
       <div class="hero-left">
-        <div class="hero-tag">Your 30-Day Growth System</div>
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          Your 30-Day Growth System
+        </div>
         <h1 class="hero-title">
           Your Social<br>
           Media<br>
@@ -45,14 +88,39 @@
           Welcome, <strong>Aero & Bean</strong>. This is your personalized 30-day plan — every caption, every post, every day, already planned out for you. Just follow the steps and watch your cafe grow.
         </p>
         <div class="hero-actions">
-          <button class="btn btn-primary" onclick="showPage('dashboard')">Start Today →</button>
-          <button class="btn btn-ghost"   onclick="showPage('calendar')">View All 30 Days</button>
+          <button class="btn btn-primary ripple" onclick="showPage('dashboard')">
+            <span>Start Today</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="btn btn-ghost ripple" onclick="showPage('calendar')">View All 30 Days</button>
+        </div>
+
+        <!-- Mobile-only stats -->
+        <div class="hero-mobile-stats">
+          <div class="hms-item">
+            <div class="hms-num" id="hms-done">0</div>
+            <div class="hms-label">Done</div>
+          </div>
+          <div class="hms-divider"></div>
+          <div class="hms-item">
+            <div class="hms-num" id="hms-left">30</div>
+            <div class="hms-label">Left</div>
+          </div>
+          <div class="hms-divider"></div>
+          <div class="hms-item">
+            <div class="hms-num" id="hms-streak">0</div>
+            <div class="hms-label">Streak</div>
+          </div>
         </div>
       </div>
+
       <div class="hero-card-wrap">
-        <div class="hero-card glass">
+        <div class="hero-card glass-hero">
+          <!-- Glow ring -->
+          <div class="card-glow-ring"></div>
+
           <div class="hero-card-header">
-            <div style="display:flex;align-items:center;gap:14px">
+            <div class="cafe-identity">
               <div class="cafe-avatar"></div>
               <div class="cafe-info">
                 <h3>Aero & Bean</h3>
@@ -61,28 +129,37 @@
             </div>
             <div class="day-badge">Day <span id="hero-day-num">1</span></div>
           </div>
+
           <div class="progress-section">
             <div class="progress-label">
-              <span>Your Progress</span>
-              <span><span id="hero-pct">0</span>% Complete</span>
+              <span>Campaign Progress</span>
+              <span class="pct-text"><span id="hero-pct">0</span>%</span>
             </div>
             <div class="progress-track">
               <div class="progress-fill" id="hero-progress"></div>
+              <div class="progress-glow" id="hero-progress-glow"></div>
             </div>
           </div>
+
           <div class="stat-row">
             <div class="stat-box">
-              <div class="num"   id="s-done">0</div>
-              <div class="label">Days Done</div>
+              <div class="stat-num" id="s-done">0</div>
+              <div class="stat-label">Days Done</div>
             </div>
             <div class="stat-box">
-              <div class="num"   id="s-left">30</div>
-              <div class="label">Days Left</div>
+              <div class="stat-num" id="s-left">30</div>
+              <div class="stat-label">Days Left</div>
             </div>
             <div class="stat-box">
-              <div class="num"   id="s-streak">0</div>
-              <div class="label">Day Streak</div>
+              <div class="stat-num accent-lime-text" id="s-streak">0</div>
+              <div class="stat-label">Streak 🔥</div>
             </div>
+          </div>
+
+          <div class="card-platforms">
+            <span class="cp-badge cp-ig">IG</span>
+            <span class="cp-badge cp-fb">FB</span>
+            <span class="cp-badge cp-gmb">GMB</span>
           </div>
         </div>
       </div>
@@ -97,96 +174,129 @@
   <div class="container">
     <div class="reveal">
       <div class="section-label">Dashboard</div>
-      <h2 class="section-title">Welcome Back<span class="l">,</span><br><span class="v">Aero & Bean</span></h2>
-      <p class="section-desc">Here is everything you need at a glance. Your profile, today's task, and your momentum — all in one place.</p>
+      <h2 class="section-title">Welcome Back<span class="accent-lime-text">,</span><br><span class="accent-violet-text">Aero & Bean</span></h2>
+      <p class="section-desc">Here is everything you need at a glance — your profile, today's task, and your momentum.</p>
     </div>
 
     <div class="dashboard-grid">
       <!-- Sidebar -->
-      <div class="dash-sidebar">
+      <aside class="dash-sidebar">
         <div class="dash-profile-card glass reveal slide-left">
-          <div class="profile-avatar"></div>
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar"></div>
+            <div class="profile-status-dot"></div>
+          </div>
           <div class="profile-name">Aero & Bean</div>
           <div class="profile-sub">Premium Craft Meets Daily Routine</div>
           <div class="profile-divider"></div>
           <div class="profile-meta">
-            <div class="meta-row"><span class="key">Location</span> <span class="val">Downtown District</span></div>
-            <div class="meta-row"><span class="key">Type</span>     <span class="val">Specialty Coffee / Modern Bakery</span></div>
-            <div class="meta-row"><span class="key">Audience</span> <span class="val">Remote Workers & Professionals</span></div>
-            <div class="meta-row"><span class="key">Platforms</span><span class="val">IG / FB / GMB</span></div>
-            <div class="meta-row"><span class="key">Start Date</span><span class="val">May 2026</span></div>
+            <div class="meta-row">
+              <span class="meta-key">Location</span>
+              <span class="meta-val">Downtown District</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Type</span>
+              <span class="meta-val">Specialty Coffee</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Audience</span>
+              <span class="meta-val">Professionals</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Platforms</span>
+              <span class="meta-val">IG / FB / GMB</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Start</span>
+              <span class="meta-val">May 2026</span>
+            </div>
           </div>
-          <div style="margin-top:20px">
-            <button class="btn btn-ghost" onclick="showPage('calendar')" style="width:100%;justify-content:center;font-size:12px">View Full Calendar</button>
-          </div>
+          <button class="btn btn-ghost full-btn ripple" onclick="showPage('calendar')">View Full Calendar</button>
         </div>
 
-        <div class="quick-stats glass reveal slide-left" style="transition-delay:0.1s">
+        <div class="quick-stats glass reveal slide-left" style="transition-delay:.1s">
           <div class="q-stat violet">
+            <div class="q-icon">✦</div>
             <div class="q-num" id="qs-done">0</div>
             <div class="q-label">Posts Done</div>
           </div>
           <div class="q-stat lime">
+            <div class="q-icon">🔥</div>
             <div class="q-num" id="qs-streak">0</div>
             <div class="q-label">Day Streak</div>
           </div>
-          <div class="q-stat">
-            <div class="q-num" style="color:rgba(255,255,255,0.5)" id="qs-left">30</div>
-            <div class="q-label">Days Remaining</div>
+          <div class="q-stat dim">
+            <div class="q-icon">⏳</div>
+            <div class="q-num" id="qs-left">30</div>
+            <div class="q-label">Days Left</div>
           </div>
-          <div class="q-stat">
-            <div class="q-num" style="color:rgba(255,255,255,0.5)" id="qs-week">1</div>
+          <div class="q-stat dim">
+            <div class="q-icon">📅</div>
+            <div class="q-num" id="qs-week">1</div>
             <div class="q-label">Current Week</div>
           </div>
         </div>
-      </div>
+      </aside>
 
-      <!-- Main column -->
+      <!-- Main Column -->
       <div class="dash-main">
         <div class="todays-task-card reveal">
           <div class="task-header">
             <div class="task-day-label" id="task-day-label">Day 1 — Today's Task</div>
             <div class="task-platform-badges">
-              <span class="platform-badge"><span class="platform-badge-text">IG + FB</span></span>
+              <span class="platform-badge"><span class="platform-badge-text" id="task-platform-badge">IG + FB</span></span>
             </div>
           </div>
-          <div class="task-title">Introduce the Aero & Bean Vibe</div>
-          <div class="task-desc">Establish your brand voice and Unique Selling Proposition (USP) to local residents. Let them know exactly why you're different.</div>
+          <div class="task-title" id="task-title-text">Introduce the Aero & Bean Vibe</div>
+          <div class="task-desc"  id="task-desc-text">Establish your brand voice and Unique Selling Proposition (USP) to local residents. Let them know exactly why you're different.</div>
+
           <div class="task-fields">
             <div class="task-field">
               <div class="task-field-label">Content Type</div>
-              <div class="task-field-value">Photo</div>
+              <div class="task-field-value" id="tf-type">Photo</div>
             </div>
             <div class="task-field">
               <div class="task-field-label">Best Time to Post</div>
-              <div class="task-field-value">7:00 AM – 9:00 AM</div>
+              <div class="task-field-value" id="tf-time">7:00 AM – 9:00 AM</div>
             </div>
-            <div class="task-field">
+            <div class="task-field task-field-wide">
               <div class="task-field-label">Asset to Use</div>
-              <div class="task-field-value">Clean, minimalist storefront or interior shot</div>
+              <div class="task-field-value" id="tf-asset">Clean, minimalist storefront or interior shot</div>
             </div>
             <div class="task-field">
               <div class="task-field-label">Week Goal</div>
-              <div class="task-field-value">Introduce</div>
+              <div class="task-field-value" id="tf-goal">Introduce</div>
             </div>
           </div>
+
           <div class="task-caption-box">
-            <div class="task-caption-label">Caption Template</div>
-            <div class="task-caption-text">Welcome to Aero & Bean! 🌿 We're the only cafe in the district pairing ethically sourced single-origin coffee with daily-baked artisan pastries. Whether you need a spot to focus or unwind, your new routine starts here. Come say hi!</div>
+            <div class="task-caption-label">
+              <span>Caption Template</span>
+              <button class="inline-copy-btn" onclick="copyTaskCaption()" title="Copy caption">⧉ Copy</button>
+            </div>
+            <div class="task-caption-text" id="tf-caption">Welcome to Aero & Bean! 🌿 We're the only cafe in the district pairing ethically sourced single-origin coffee with daily-baked artisan pastries. Whether you need a spot to focus or unwind, your new routine starts here. Come say hi!</div>
           </div>
-          <div class="task-caption-box" style="border-color:rgba(198,255,51,0.12)">
-            <div class="task-caption-label" style="color:var(--lime)">Hashtags</div>
-            <div class="task-caption-text">#AeroAndBean #DowntownDistrictCafe #SpecialtyCoffee #MinimalistCafe #RemoteWorkCafe</div>
+          <div class="task-caption-box hashtag-box">
+            <div class="task-caption-label">
+              <span>Hashtags</span>
+              <button class="inline-copy-btn lime-copy" onclick="copyTaskHashtags()" title="Copy hashtags">⧉ Copy</button>
+            </div>
+            <div class="task-caption-text" id="tf-hashtags">#AeroAndBean #DowntownDistrictCafe #SpecialtyCoffee #MinimalistCafe #RemoteWorkCafe</div>
           </div>
+
           <div class="task-actions">
-            <button class="btn btn-primary" onclick="markDone()">✓ Mark as Done</button>
-            <button class="btn btn-ghost"   onclick="openModal(currentDay)">View Full Details</button>
+            <button class="btn btn-primary ripple" onclick="markDone()">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Mark as Done
+            </button>
+            <button class="btn btn-ghost ripple"   onclick="openModal(currentDay)">Full Details</button>
           </div>
         </div>
 
-        <div class="glass reveal" style="padding:24px;transition-delay:0.15s">
-          <div style="font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:16px">This Week</div>
-          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px" id="week-mini"></div>
+        <!-- Week mini strip -->
+        <div class="glass week-strip reveal" style="transition-delay:.15s">
+          <div class="week-strip-label">This Week</div>
+          <div class="week-mini-grid" id="week-mini"></div>
         </div>
       </div>
     </div>
@@ -200,11 +310,18 @@
   <div class="container">
     <div class="reveal">
       <div class="section-label">30-Day Calendar</div>
-      <h2 class="section-title">Your Full<br><span class="l">Content</span> Plan</h2>
-      <p class="section-desc">All 30 days, laid out clearly. Click any day to see the full post details, caption, and assets.</p>
+      <h2 class="section-title">Your Full<br><span class="accent-lime-text">Content</span> Plan</h2>
+      <p class="section-desc">All 30 days, laid out clearly. Tap any day to see the full post details, caption, and assets.</p>
     </div>
 
-    <div style="margin-top:48px">
+    <!-- Filter bar -->
+    <div class="cal-filter-bar reveal">
+      <button class="cal-filter active" data-filter="all">All</button>
+      <button class="cal-filter" data-filter="done">✓ Done</button>
+      <button class="cal-filter" data-filter="pending">Pending</button>
+    </div>
+
+    <div class="calendar-weeks" id="calendar-weeks" style="margin-top:32px">
       <div class="reveal" style="margin-bottom:32px">
         <div class="week-label-bar">
           <h3>Week 1</h3>
@@ -212,35 +329,35 @@
         </div>
         <div class="calendar-grid" id="cal-week1"></div>
       </div>
-      <div class="reveal" style="margin-bottom:32px;transition-delay:0.1s">
+      <div class="reveal" style="margin-bottom:32px;transition-delay:.08s">
         <div class="week-label-bar">
           <h3>Week 2</h3>
           <span class="week-goal-tag">Goal: Attract</span>
         </div>
         <div class="calendar-grid" id="cal-week2"></div>
       </div>
-      <div class="reveal" style="margin-bottom:32px;transition-delay:0.15s">
+      <div class="reveal" style="margin-bottom:32px;transition-delay:.14s">
         <div class="week-label-bar">
           <h3>Week 3</h3>
           <span class="week-goal-tag">Goal: Connect</span>
         </div>
         <div class="calendar-grid" id="cal-week3"></div>
       </div>
-      <div class="reveal" style="transition-delay:0.2s">
+      <div class="reveal" style="transition-delay:.2s">
         <div class="week-label-bar">
           <h3>Week 4</h3>
           <span class="week-goal-tag">Goal: Retain</span>
         </div>
         <div class="calendar-grid" id="cal-week4"></div>
       </div>
+    </div>
 
-      <div class="legend reveal" style="margin-top:24px;transition-delay:0.25s">
-        <div class="legend-item"><span class="legend-dot" style="background:#7D39EB"></span>Photo Post</div>
-        <div class="legend-item"><span class="legend-dot" style="background:#C6FF33"></span>Video / Reel</div>
-        <div class="legend-item"><span class="legend-dot" style="background:#fff3"></span>Story</div>
-        <div class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#7D39EB,#C6FF33)"></span>Carousel</div>
-        <div class="legend-item"><span class="legend-dot" style="background:#fff1;border:1px solid #fff3"></span>GMB Update</div>
-      </div>
+    <div class="legend reveal" style="margin-top:24px;transition-delay:.26s">
+      <div class="legend-item"><span class="legend-dot ld-photo"></span>Photo</div>
+      <div class="legend-item"><span class="legend-dot ld-reel"></span>Video/Reel</div>
+      <div class="legend-item"><span class="legend-dot ld-story"></span>Story</div>
+      <div class="legend-item"><span class="legend-dot ld-carousel"></span>Carousel</div>
+      <div class="legend-item"><span class="legend-dot ld-gmb"></span>GMB</div>
     </div>
   </div>
 </section>
@@ -253,46 +370,44 @@
     <div class="vault-header reveal">
       <div>
         <div class="section-label">Content Vault</div>
-        <h2 class="section-title">Your <span class="v">Assets</span></h2>
-        <p class="section-desc">
-          Upload your photos and videos here. Assets are stored locally in your browser via IndexedDB
-          (no 5 MB cap). Open any day post modal and tap <strong style="color:var(--lime)">📁 Select from Vault</strong> to attach an asset to that post.
-        </p>
+        <h2 class="section-title">Your <span class="accent-violet-text">Assets</span></h2>
+        <p class="section-desc">Upload your photos and videos. Tap <strong style="color:var(--lime)">📁 Select from Vault</strong> inside any day post to attach an asset.</p>
       </div>
-      <button class="btn btn-violet reveal slide-right" onclick="triggerUpload()">+ Upload Asset</button>
-      <input type="file" id="file-upload" accept="image/*,video/*" style="display:none;" onchange="handleFileUpload(event)">
+      <button class="btn btn-violet ripple" onclick="triggerUpload()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v8M4 4l3-3 3 3M2 10v1a1 1 0 001 1h8a1 1 0 001-1v-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Upload Asset
+      </button>
+      <input type="file" id="file-upload" accept="image/*,video/*" style="display:none" onchange="handleFileUpload(event)">
     </div>
 
-    <!-- Category hint cards -->
-    <div class="vault-grid">
-      <div class="vault-card glass reveal" style="border-color:rgba(125,57,235,0.3)">
-        <div class="vault-icon" style="background:rgba(125,57,235,0.15)">📸</div>
+    <div class="vault-hint-grid">
+      <div class="vault-card glass reveal" style="border-color:rgba(125,57,235,.3)">
+        <div class="vault-icon vi-photo">📸</div>
         <div class="vault-card-title">Product Photos</div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.35);line-height:1.6">Upload photos of your Aero Signature Latte, Smoked Turkey Croissant, and seasonal pastries.</div>
+        <p class="vault-card-desc">Aero Signature Latte, Smoked Turkey Croissant, seasonal pastries.</p>
       </div>
-      <div class="vault-card glass reveal" style="transition-delay:0.05s;border-color:rgba(198,255,51,0.2)">
-        <div class="vault-icon" style="background:rgba(198,255,51,0.1)">🎬</div>
+      <div class="vault-card glass reveal" style="transition-delay:.05s;border-color:rgba(198,255,51,.2)">
+        <div class="vault-icon vi-video">🎬</div>
         <div class="vault-card-title">Videos & Reels</div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.35);line-height:1.6">Upload barista prep videos, morning setup, and hyper-lapses of baking.</div>
+        <p class="vault-card-desc">Barista prep videos, morning setup, hyper-lapses.</p>
       </div>
-      <div class="vault-card glass reveal" style="transition-delay:0.1s">
-        <div class="vault-icon" style="background:rgba(255,255,255,0.05)">🏠</div>
+      <div class="vault-card glass reveal" style="transition-delay:.1s">
+        <div class="vault-icon vi-ambiance">🏠</div>
         <div class="vault-card-title">Ambiance Shots</div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.35);line-height:1.6">Upload photos of solo seats, group tables, and minimalist branding.</div>
+        <p class="vault-card-desc">Solo seats, group tables, minimalist branding.</p>
       </div>
-      <div class="vault-upload-btn glass reveal" style="transition-delay:0.15s" onclick="triggerUpload()">
-        <span style="font-size:28px">+</span>
+      <div class="vault-upload-btn reveal" style="transition-delay:.15s" onclick="triggerUpload()">
+        <span class="upload-plus">+</span>
         <span>Add New Asset</span>
       </div>
     </div>
 
-    <!-- Uploaded files grid -->
     <div id="uploaded-files-container" style="display:none;margin-top:64px">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
-        <div class="section-label reveal">Uploaded Assets</div>
-        <span style="font-size:12px;color:rgba(255,255,255,0.3)">Click any post's <em style="color:var(--lime)">"Select from Vault"</em> button to use an asset</span>
+      <div class="vault-assets-header">
+        <div class="section-label">Uploaded Assets</div>
+        <span class="vault-hint-text">Tap inside any post modal → "Select from Vault"</span>
       </div>
-      <div id="uploaded-assets-grid" class="vault-grid reveal"></div>
+      <div id="uploaded-assets-grid" class="vault-assets-grid"></div>
     </div>
   </div>
 </section>
@@ -304,58 +419,58 @@
   <div class="container">
     <div class="reveal">
       <div class="section-label">Caption & Hashtag Bank</div>
-      <h2 class="section-title">Ready-to-Use<br><span class="l">Copy</span></h2>
-      <p class="section-desc">Pre-written captions and curated hashtag sets — all tailored to this cafe's brand voice. Click any caption to copy.</p>
+      <h2 class="section-title">Ready-to-Use<br><span class="accent-lime-text">Copy</span></h2>
+      <p class="section-desc">Pre-written captions and curated hashtag sets — all tailored to this cafe's brand voice. Tap any caption to copy.</p>
     </div>
 
     <div class="caption-tabs reveal">
-      <button class="caption-tab active">All</button>
-      <button class="caption-tab">Product Spotlight</button>
-      <button class="caption-tab">Behind the Scenes</button>
-      <button class="caption-tab">Engagement</button>
-      <button class="caption-tab">Promo</button>
-      <button class="caption-tab">Customer Story</button>
-      <button class="caption-tab">Retention</button>
+      <button class="caption-tab active" data-cat="all">All</button>
+      <button class="caption-tab" data-cat="product">Product</button>
+      <button class="caption-tab" data-cat="bts">Behind the Scenes</button>
+      <button class="caption-tab" data-cat="engagement">Engagement</button>
+      <button class="caption-tab" data-cat="promo">Promo</button>
+      <button class="caption-tab" data-cat="customer">Customer Story</button>
+      <button class="caption-tab" data-cat="retention">Retention</button>
     </div>
 
-    <div class="caption-cards reveal">
-      <div class="caption-card glass">
-        <button class="caption-copy-btn" title="Copy caption">⧉</button>
+    <div class="caption-cards reveal" id="caption-cards-grid">
+      <div class="caption-card glass" data-cat="product">
+        <button class="caption-copy-btn" title="Copy caption" onclick="copyCaption(this)">⧉</button>
         <div class="caption-card-label">Product Spotlight</div>
         <div class="caption-card-text">Meet the Aero Signature Latte. Ethically sourced, perfectly pulled, and crafted for your daily routine. Paired best with our fresh Smoked Turkey Croissant. ☕🥐</div>
       </div>
-      <div class="caption-card glass">
-        <button class="caption-copy-btn" title="Copy caption">⧉</button>
+      <div class="caption-card glass" data-cat="bts">
+        <button class="caption-copy-btn" title="Copy caption" onclick="copyCaption(this)">⧉</button>
         <div class="caption-card-label">Behind the Scenes</div>
         <div class="caption-card-text">The magic starts at 5 AM. 🌅 Watch as we prep our daily-baked artisan pastries. Nothing beats the smell of fresh dough and espresso in the morning.</div>
       </div>
-      <div class="caption-card glass">
-        <button class="caption-copy-btn" title="Copy caption">⧉</button>
+      <div class="caption-card glass" data-cat="engagement">
+        <button class="caption-copy-btn" title="Copy caption" onclick="copyCaption(this)">⧉</button>
         <div class="caption-card-label">Engagement Post</div>
         <div class="caption-card-text">What's your ultimate productivity fuel? 💻 Are you a classic Americano worker or an Aero Signature Latte creative? Drop your go-to order below!</div>
       </div>
-      <div class="caption-card glass">
-        <button class="caption-copy-btn" title="Copy caption">⧉</button>
+      <div class="caption-card glass" data-cat="customer">
+        <button class="caption-copy-btn" title="Copy caption" onclick="copyCaption(this)">⧉</button>
         <div class="caption-card-label">Customer Story</div>
         <div class="caption-card-text">Meet Alex. 👋 As a remote software developer, he needed a reliable 'remote office' with fast Wi-Fi, great coffee, and the perfect vibe. Now, we know his usual order before he even hits the counter.</div>
       </div>
-      <div class="caption-card glass">
-        <button class="caption-copy-btn" title="Copy caption">⧉</button>
+      <div class="caption-card glass" data-cat="promo">
+        <button class="caption-copy-btn" title="Copy caption" onclick="copyCaption(this)">⧉</button>
         <div class="caption-card-label">Promo / Offer</div>
-        <div class="caption-card-text">Hitting that 2 PM slump? 📉 We've got you. From 2PM to 4PM today, enjoy our 'Chill Hours' promo—20% off all signature items to power the rest of your day. Show this post at the register!</div>
+        <div class="caption-card-text">Hitting that 2 PM slump? 📉 We've got you. From 2PM to 4PM today, enjoy our 'Chill Hours' promo — 20% off all signature items to power the rest of your day. Show this post at the register!</div>
       </div>
-      <div class="caption-card glass">
-        <button class="caption-copy-btn" title="Copy caption">⧉</button>
+      <div class="caption-card glass" data-cat="retention">
+        <button class="caption-copy-btn" title="Copy caption" onclick="copyCaption(this)">⧉</button>
         <div class="caption-card-label">Loyalty / Retention</div>
         <div class="caption-card-text">Already joined the Aero Club? 💳 Scan the QR code at the register on your next visit to start earning stamps. Free coffee and surprise treats await our favorite regulars!</div>
       </div>
     </div>
 
     <!-- Hashtag Bank -->
-    <div style="margin-top:64px">
+    <div class="hashtag-section">
       <div class="section-label reveal">Hashtag Bank</div>
-      <h3 class="reveal" style="font-family:var(--font-display);font-size:28px;font-weight:800;letter-spacing:-1px;margin-bottom:8px">Curated Sets</h3>
-      <p class="reveal" style="font-size:14px;color:rgba(255,255,255,0.4)">Click any hashtag to copy it individually.</p>
+      <h3 class="reveal hashtag-bank-title">Curated Sets</h3>
+      <p class="reveal hashtag-bank-sub">Tap any hashtag to copy it individually.</p>
       <div class="hashtag-grid">
         <div class="hashtag-set glass reveal">
           <div class="hashtag-set-name">📍 Local Discovery</div>
@@ -367,7 +482,7 @@
             <span class="hashtag-pill">#DowntownEats</span>
           </div>
         </div>
-        <div class="hashtag-set glass reveal" style="transition-delay:0.05s">
+        <div class="hashtag-set glass reveal" style="transition-delay:.05s">
           <div class="hashtag-set-name">☕ Cafe Lifestyle</div>
           <div class="hashtag-list">
             <span class="hashtag-pill">#cafelife</span>
@@ -377,7 +492,7 @@
             <span class="hashtag-pill">#RemoteWorkCafe</span>
           </div>
         </div>
-        <div class="hashtag-set glass reveal" style="transition-delay:0.1s">
+        <div class="hashtag-set glass reveal" style="transition-delay:.1s">
           <div class="hashtag-set-name">🥤 Product-Specific</div>
           <div class="hashtag-list">
             <span class="hashtag-pill">#AeroSignatureLatte</span>
@@ -386,7 +501,7 @@
             <span class="hashtag-pill">#ArtisanPastries</span>
           </div>
         </div>
-        <div class="hashtag-set glass reveal" style="transition-delay:0.15s">
+        <div class="hashtag-set glass reveal" style="transition-delay:.15s">
           <div class="hashtag-set-name">💬 Engagement</div>
           <div class="hashtag-list">
             <span class="hashtag-pill">#cafevibes</span>
@@ -395,7 +510,7 @@
             <span class="hashtag-pill">#AeroAndBean</span>
           </div>
         </div>
-        <div class="hashtag-set glass reveal" style="transition-delay:0.2s">
+        <div class="hashtag-set glass reveal" style="transition-delay:.2s">
           <div class="hashtag-set-name">📣 Promo & Offers</div>
           <div class="hashtag-list">
             <span class="hashtag-pill">#AeroAndBeanPromo</span>
@@ -404,7 +519,7 @@
             <span class="hashtag-pill">#WorkFromCafe</span>
           </div>
         </div>
-        <div class="hashtag-set glass reveal" style="transition-delay:0.25s">
+        <div class="hashtag-set glass reveal" style="transition-delay:.25s">
           <div class="hashtag-set-name">🔁 Loyalty Focus</div>
           <div class="hashtag-list">
             <span class="hashtag-pill">#sukicafe</span>
@@ -425,44 +540,44 @@
   <div class="container">
     <div class="reveal">
       <div class="section-label">Platform Guide</div>
-      <h2 class="section-title">Where to<br><span class="v">Post</span> It</h2>
-      <p class="section-desc">A simple, clear guide for each platform — what works, when to post, and what to prioritize.</p>
+      <h2 class="section-title">Where to<br><span class="accent-violet-text">Post</span> It</h2>
+      <p class="section-desc">A clear guide for each platform — what works, when to post, and what to prioritize.</p>
     </div>
     <div class="platform-cards">
-      <div class="platform-card glass reveal" style="border-color:rgba(125,57,235,0.25)">
-        <div class="platform-icon" style="background:rgba(125,57,235,0.15);color:var(--violet-light)">IG</div>
+      <div class="platform-card glass reveal">
+        <div class="platform-icon pi-ig">IG</div>
         <h3>Instagram</h3>
-        <p style="font-size:13px;color:rgba(255,255,255,0.4);line-height:1.6">Best for visual storytelling, reels, and building a loyal aesthetic-driven following.</p>
+        <p class="platform-desc">Best for visual storytelling, reels, and building a loyal aesthetic-driven following.</p>
         <ul class="platform-tips">
-          <li>Reels get the most reach — use them for behind-the-scenes and product reveals</li>
+          <li>Reels get the most reach — use for BTS and product reveals</li>
           <li>Stories are for daily updates and quick engagement polls</li>
-          <li>Carousels get the most saves — use them for tips, menus, or multi-shot posts</li>
-          <li>Post between 7–9 AM and 6–8 PM for best results</li>
-          <li>Always reply to comments within the first hour of posting</li>
+          <li>Carousels get the most saves — use for tips, menus, multi-shots</li>
+          <li>Post 7–9 AM and 6–8 PM for best results</li>
+          <li>Reply to comments within the first hour of posting</li>
         </ul>
       </div>
-      <div class="platform-card glass reveal" style="border-color:rgba(198,255,51,0.2);transition-delay:0.1s">
-        <div class="platform-icon" style="background:rgba(198,255,51,0.1);color:var(--lime)">FB</div>
+      <div class="platform-card glass reveal" style="transition-delay:.1s">
+        <div class="platform-icon pi-fb">FB</div>
         <h3>Facebook</h3>
-        <p style="font-size:13px;color:rgba(255,255,255,0.4);line-height:1.6">Best for reaching local communities, older demographics, and sharing longer-form content.</p>
+        <p class="platform-desc">Best for reaching local communities, older demographics, and longer-form content.</p>
         <ul class="platform-tips">
           <li>Longer captions perform better here than on Instagram</li>
-          <li>Share posts to local community groups for extra organic reach</li>
+          <li>Share posts to local community groups for organic reach</li>
           <li>Facebook Events work great for promos and special offers</li>
           <li>Post at 1–3 PM on weekdays for highest visibility</li>
-          <li>Pin your best performing post to the top of your page each week</li>
+          <li>Pin your best performing post to the top each week</li>
         </ul>
       </div>
-      <div class="platform-card glass reveal" style="transition-delay:0.2s">
-        <div class="platform-icon" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.6);font-size:14px">GMB</div>
+      <div class="platform-card glass reveal" style="transition-delay:.2s">
+        <div class="platform-icon pi-gmb">GMB</div>
         <h3>Google My Business</h3>
-        <p style="font-size:13px;color:rgba(255,255,255,0.4);line-height:1.6">Best for local search visibility — helps people find your cafe when they search for cafes nearby.</p>
+        <p class="platform-desc">Best for local search visibility — helps people find your cafe when searching nearby.</p>
         <ul class="platform-tips">
           <li>Post an update at least once a week — even a simple photo counts</li>
           <li>Respond to every Google review, positive or negative</li>
-          <li>Keep your hours, address, and contact info always up to date</li>
+          <li>Keep hours, address, and contact info always up to date</li>
           <li>Add photos of new menu items as soon as they launch</li>
-          <li>Use the "Offer" post type for promos — it shows up in search results</li>
+          <li>Use the "Offer" post type for promos — it shows in search</li>
         </ul>
       </div>
     </div>
@@ -476,67 +591,95 @@
   <div class="container">
     <div class="reveal">
       <div class="section-label">Milestones</div>
-      <h2 class="section-title">Your <span class="l">Progress</span><br>Rewards</h2>
+      <h2 class="section-title">Your <span class="accent-lime-text">Progress</span><br>Rewards</h2>
       <p class="section-desc">Every week you complete unlocks a new milestone. Keep going — you are building something real.</p>
+    </div>
+
+    <!-- Overall progress ring -->
+    <div class="overall-progress reveal">
+      <div class="op-ring-wrap">
+        <svg class="op-ring" viewBox="0 0 120 120">
+          <circle class="op-track" cx="60" cy="60" r="50"/>
+          <circle class="op-fill"  cx="60" cy="60" r="50" id="progress-ring-circle"/>
+        </svg>
+        <div class="op-center">
+          <div class="op-pct" id="op-pct">0%</div>
+          <div class="op-sub">Complete</div>
+        </div>
+      </div>
+      <div class="op-stats">
+        <div class="op-stat">
+          <div class="op-stat-num" id="op-done">0</div>
+          <div class="op-stat-label">Days Done</div>
+        </div>
+        <div class="op-stat">
+          <div class="op-stat-num" id="op-left">30</div>
+          <div class="op-stat-label">Days Left</div>
+        </div>
+        <div class="op-stat">
+          <div class="op-stat-num accent-lime-text" id="op-streak">0</div>
+          <div class="op-stat-label">Streak</div>
+        </div>
+      </div>
     </div>
 
     <div class="milestone-track">
       <div class="milestone-item reveal">
-        <div class="milestone-dot locked" id="m1-dot">7</div>
-        <div class="milestone-content">
+        <div class="milestone-dot locked" id="m1-dot"><span>7</span></div>
+        <div class="milestone-content glass-milestone">
           <h4>Week 1 Complete — First Impression Made</h4>
-          <p>You have introduced your cafe to the world. Your brand story, your signature product, your team, and your vibe are now live. People are starting to notice you.</p>
+          <p>You've introduced your cafe to the world. Your brand story, your signature product, your team, and your vibe are now live. People are starting to notice you.</p>
           <div class="milestone-reward">🎉 Milestone unlocked when you complete all 7 days of Week 1</div>
         </div>
       </div>
-      <div class="milestone-item reveal" style="transition-delay:0.1s">
-        <div class="milestone-dot locked" id="m2-dot">14</div>
-        <div class="milestone-content">
+      <div class="milestone-item reveal" style="transition-delay:.1s">
+        <div class="milestone-dot locked" id="m2-dot"><span>14</span></div>
+        <div class="milestone-content glass-milestone">
           <h4>Week 2 Complete — Attracting New Customers</h4>
           <p>Your content is now being discovered by people who have never visited your cafe. The algorithm is on your side. New faces are coming through the door.</p>
           <div class="milestone-reward">🎉 Milestone unlocked when you complete all 7 days of Week 2</div>
         </div>
       </div>
-      <div class="milestone-item reveal" style="transition-delay:0.2s">
-        <div class="milestone-dot locked" id="m3-dot">21</div>
-        <div class="milestone-content">
+      <div class="milestone-item reveal" style="transition-delay:.2s">
+        <div class="milestone-dot locked" id="m3-dot"><span>21</span></div>
+        <div class="milestone-content glass-milestone">
           <h4>Week 3 Complete — Real Connection Built</h4>
-          <p>Your followers now feel like they know your cafe personally. You have shared stories, spotlighted your team, and created content people actually care about.</p>
+          <p>Your followers now feel like they know your cafe personally. You've shared stories, spotlighted your team, and created content people actually care about.</p>
           <div class="milestone-reward">🎉 Milestone unlocked when you complete all 7 days of Week 3</div>
         </div>
       </div>
-      <div class="milestone-item reveal" style="transition-delay:0.3s">
-        <div class="milestone-dot locked" id="m4-dot">30</div>
-        <div class="milestone-content">
+      <div class="milestone-item reveal" style="transition-delay:.3s">
+        <div class="milestone-dot locked" id="m4-dot"><span>30</span></div>
+        <div class="milestone-content glass-milestone">
           <h4>Week 4 Complete — Loyal Customers Earned</h4>
-          <p>You made it. You have gone from first-time visitors to a growing community of loyal customers who feel connected to your cafe — and keep coming back.</p>
-          <div class="milestone-reward" style="border-color:rgba(198,255,51,0.4);color:var(--lime)">🏆 You completed the full 30-Day Roadmap. Your cafe is unstoppable.</div>
+          <p>You made it. You've gone from first-time visitors to a growing community of loyal customers who feel connected to your cafe — and keep coming back.</p>
+          <div class="milestone-reward milestone-final">🏆 You completed the full 30-Day Roadmap. Your cafe is unstoppable.</div>
         </div>
       </div>
     </div>
 
-    <div class="glass reveal" style="margin-top:64px;padding:48px;text-align:center;border-color:rgba(198,255,51,0.2);background:rgba(198,255,51,0.03)">
+    <div class="cta-block glass reveal">
       <div class="section-label" style="justify-content:center">What's Next</div>
-      <h3 style="font-family:var(--font-display);font-size:36px;font-weight:800;letter-spacing:-1px;margin:12px 0">Ready for Day 1<span style="color:var(--lime)">?</span></h3>
-      <p style="font-size:14px;color:rgba(255,255,255,0.4);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7">Your roadmap is ready. Your content is planned. Your captions are written. All you have to do is post — and watch your cafe transform.</p>
-      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
-        <button class="btn btn-primary" onclick="showPage('dashboard')" style="font-size:15px;padding:16px 36px">Go to Day 1 →</button>
-        <button class="btn btn-ghost"   onclick="showPage('calendar')">View Full Calendar</button>
+      <h3 class="cta-title">Ready for Day 1<span class="accent-lime-text">?</span></h3>
+      <p class="cta-desc">Your roadmap is ready. Your content is planned. Your captions are written. All you have to do is post — and watch your cafe transform.</p>
+      <div class="cta-actions">
+        <button class="btn btn-primary ripple" onclick="showPage('dashboard')">Go to Day 1 →</button>
+        <button class="btn btn-ghost ripple"   onclick="showPage('calendar')">View Full Calendar</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─── FOOTER (always visible) ─── -->
+<!-- ─── FOOTER ─── -->
 <footer>
   <div class="container">
     <div class="footer-inner">
       <div class="footer-logo">cafe<span>roadmap</span></div>
       <div class="footer-note">
         Built for Aero & Bean · 30-Day Social Media Growth System<br>
-        <span style="color:rgba(255,255,255,0.15);font-size:11px">Contents tailored per Café Growth Blueprint. Template version 1.0.</span>
+        <span class="footer-version">Contents tailored per Café Growth Blueprint. Template version 1.0.</span>
       </div>
-      <div style="font-size:12px;color:rgba(255,255,255,0.2)">Cafe Orbit © 2026</div>
+      <div class="footer-copy">Cafe Orbit © 2026</div>
     </div>
   </div>
 </footer>
@@ -545,29 +688,36 @@
      DAY DETAILS MODAL
      ═══════════════════════════════════════════ -->
 <div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
+  <div class="modal" id="day-modal" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
     <div class="modal-day-tag"  id="modal-day-tag">Day — · Week —</div>
     <div class="modal-title"    id="modal-title"></div>
     <div class="modal-sub"      id="modal-sub"></div>
 
-    <div class="modal-section">
-      <div class="modal-section-title">Post Details</div>
-      <div class="modal-content-box" id="modal-details"></div>
-    </div>
-    <div class="modal-section">
-      <div class="modal-section-title">Caption Template</div>
-      <div class="modal-content-box" id="modal-caption"></div>
-    </div>
-    <div class="modal-section">
-      <div class="modal-section-title">Recommended Asset</div>
-      <div class="modal-content-box" id="modal-asset"></div>
+    <div class="modal-grid">
+      <div class="modal-section">
+        <div class="modal-section-title">Post Details</div>
+        <div class="modal-content-box" id="modal-details"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Recommended Asset</div>
+        <div class="modal-content-box" id="modal-asset"></div>
+      </div>
     </div>
 
-    <!-- Vault asset selection -->
+    <div class="modal-section">
+      <div class="modal-section-title">Caption Template</div>
+      <div class="modal-content-box copyable" id="modal-caption" onclick="copyModalCaption()">
+        <span class="copy-hint">tap to copy</span>
+      </div>
+    </div>
+
     <div class="modal-section">
       <div class="modal-section-title">Your Vault Asset</div>
-      <button class="btn btn-ghost" style="width:100%;justify-content:center;font-size:13px;padding:12px" onclick="openVaultPicker()">
+      <button class="btn btn-ghost full-btn ripple" style="font-size:13px" onclick="openVaultPicker()">
         📁 Select Asset from Vault
       </button>
       <div id="modal-selected-asset"></div>
@@ -577,9 +727,13 @@
       <div class="modal-section-title">Hashtags</div>
       <div class="modal-tags" id="modal-hashtags"></div>
     </div>
-    <div style="display:flex;gap:12px;margin-top:28px">
-      <button class="btn btn-primary" onclick="markDoneFromModal()">✓ Mark as Done</button>
-      <button class="btn btn-ghost"   onclick="closeModal()">Close</button>
+
+    <div class="modal-actions">
+      <button class="btn btn-primary ripple" onclick="markDoneFromModal()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Mark as Done
+      </button>
+      <button class="btn btn-ghost ripple" onclick="closeModal()">Close</button>
     </div>
   </div>
 </div>
@@ -588,19 +742,15 @@
      VAULT ASSET PICKER MODAL
      ═══════════════════════════════════════════ -->
 <div class="modal-overlay" id="vault-picker-overlay" onclick="if(event.target===this)closeVaultPicker()">
-  <div class="modal" style="max-width:760px">
-    <button class="modal-close" onclick="closeVaultPicker()">✕</button>
-    <div style="font-family:var(--font-display);font-size:22px;font-weight:800;letter-spacing:-0.5px;margin-bottom:6px">
-      Select from Vault
-    </div>
-    <div style="font-size:13px;color:rgba(255,255,255,0.35);margin-bottom:24px">
-      Click an asset to attach it to this post
-    </div>
+  <div class="modal vault-picker-modal" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeVaultPicker()" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="vault-picker-title">Select from Vault</div>
+    <div class="vault-picker-sub">Tap an asset to attach it to this post</div>
     <div id="vault-picker-grid" class="vault-picker-grid"></div>
     <div style="margin-top:20px;text-align:center">
-      <button class="btn btn-ghost" style="font-size:12px" onclick="closeVaultPicker();showPage('vault');">
-        + Upload more assets to Vault
-      </button>
+      <button class="btn btn-ghost ripple" style="font-size:12px" onclick="closeVaultPicker();showPage('vault')">+ Upload more assets</button>
     </div>
   </div>
 </div>
